@@ -35,7 +35,7 @@ export function upgradeDef(id: string): AnchorUpgrade | undefined {
 export function nextRankCost(id: string, owned: number): number | null {
   const def = upgradeDef(id);
   if (!def || owned >= def.costs.length) return null;
-  return def.costs[owned];
+  return def.costs[Math.max(0, owned)]; // a negative count (corrupt save) reads as rank 0
 }
 
 /** Everything a run tracks to pay out Echoes at the end. */

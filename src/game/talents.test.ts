@@ -207,10 +207,8 @@ describe('applyTalent', () => {
     expect(JSON.stringify(kael)).toBe(snapshot);
   });
 
-  // Suspected bug (latent: no talent uses a flat maxHp stat today). The hpPct
-  // branch only adds current HP while hp > 0, but the flat-stats branch adds
-  // to hp unconditionally, so a flat +maxHp talent would revive a KO'd hero.
-  it.fails('a flat max-HP talent does not revive a fallen hero', () => {
+  // No talent uses a flat maxHp stat today, so this uses a temporary probe.
+  it('a flat max-HP talent does not revive a fallen hero', () => {
     const probe: Talent = { id: '__test_flat_hp', hero: 'any', kind: 'stat', stats: { maxHp: 10 }, name: 'Probe', desc: '' };
     TALENTS[probe.id] = probe;
     try {

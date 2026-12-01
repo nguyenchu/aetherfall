@@ -21,10 +21,8 @@ describe('nextRankCost', () => {
     expect(nextRankCost('nope', 0)).toBeNull();
   });
 
-  // Suspected bug (edge case): a negative rank count (e.g. a corrupt save)
-  // falls through to costs[-1] and returns undefined instead of null or a price.
-  it.fails('never returns undefined, even for a negative rank count', () => {
-    expect(nextRankCost('vitality', -1)).not.toBeUndefined();
+  it('treats a negative rank count (corrupt save) as rank 0', () => {
+    expect(nextRankCost('vitality', -1)).toBe(10);
   });
 
   it('every upgrade has unique id and rising costs', () => {
