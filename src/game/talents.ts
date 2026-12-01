@@ -144,7 +144,7 @@ export function applyTalent(hero: Combatant, id: string): void {
   if (talent.stats) {
     for (const [key, value] of Object.entries(talent.stats) as Array<[keyof Stats, number]>) {
       hero.stats[key] += value;
-      if (key === 'maxHp') hero.stats.hp += value;
+      if (key === 'maxHp' && hero.stats.hp > 0) hero.stats.hp += value; // never revives a KO'd hero
       if (key === 'maxMp') hero.stats.mp += value;
     }
   }
